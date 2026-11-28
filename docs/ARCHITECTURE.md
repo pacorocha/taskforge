@@ -1,21 +1,24 @@
+# Project Structure
+
+text
+```
 taskforge/
-├── cmd/
-│   └── api/
-│       └── main.go
-├── internal/
-│   ├── config/
-│   ├── database/
-│   └── health/
-├── migrations/
-├── tests/
-│   └── integration/
-├── docs/
-│   └── decisions/
-├── .github/
-│   └── workflows/
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── go.mod
-├── Makefile
-└── README.md
+ARCHITECTURE.md
+LICENSE
+Makefile
+README.md
+cmd
+├── api
+│   ├── main.go
+docs
+├── ARCHITECTURE.md
+go.mod
+go.sum
+internal
+├── features
+│   ├── health
+├── migrations
+├── shared
+│   ├── database
+│   │   ├── postgres.go
+```
