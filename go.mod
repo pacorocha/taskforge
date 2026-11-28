@@ -1,6 +1,6 @@
-module github.com/pacorocha/taskforce
+module github.com/pacorocha/taskforge
 
-go 1.25.3
+go 1.26.5
 
 require (
 	github.com/gin-gonic/gin v1.12.0
