@@ -1,4 +1,4 @@
-package utils
+package config
 
 import (
 	"os"
@@ -28,13 +28,4 @@ func GetEnvDuration(key string, fallback time.Duration) time.Duration {
 		}
 	}
 	return fallback
-}
-
-func firstNonEmpty(keys ...string) string {
-	for _, k := range keys {
-		if v := os.Getenv(k); v != "" {
-			return v
-		}
-	}
-	return ""
 }

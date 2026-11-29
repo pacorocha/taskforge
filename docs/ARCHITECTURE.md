@@ -1,9 +1,7 @@
 # Project Structure
 
-text
-```
+```text
 taskforge/
-ARCHITECTURE.md
 LICENSE
 Makefile
 README.md
@@ -15,10 +13,14 @@ docs
 go.mod
 go.sum
 internal
+├── config
+│   ├── config.go
 ├── features
 │   ├── health
 ├── migrations
 ├── shared
 │   ├── database
 │   │   ├── postgres.go
+│   ├── utils
+│   │   ├── get_env.go
 ```

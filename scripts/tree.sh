@@ -13,6 +13,7 @@ ROOT_NAME="$(basename "$(pwd)")"
     -not -path '*/.*' \
     -not -path './bin*' \
     -not -path './vendor*' \
+	-not -path './scripts*' \
     | sort \
     | sed '1d; s|^\./||; s|[^/]*/|│   |g; s|│   \([^│]\)|├── \1|'
   echo '```'
