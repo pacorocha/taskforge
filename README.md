@@ -4,9 +4,9 @@
 
 TaskForge is an open-source platform designed to schedule, distribute, execute, and monitor background jobs across multiple workers.
 
-It aims to provide a reliable foundation for applications that need asynchronous task processing, controlled execution, automatic retries, and visibility into job lifecycles — without depending on a managed third-party service.
+It aims to provide a reliable foundation for applications that need asynchronous task processing, controlled execution, automatic retries, and visibility into job lifecycles — without depending on a managed third-party service or an external database server.
 
-> **Status:** Under active development. The initial phase focuses on the application foundation, database infrastructure, health checks, and graceful shutdown.
+> **Status:** Under active development. The initial phase focuses on the application foundation, embedded database infrastructure, health checks, and graceful shutdown.
 
 ## Overview
 
@@ -30,7 +30,9 @@ The platform is designed around two primary components:
 - **API Server:** Accepts job submissions, exposes management endpoints, and provides visibility into the platform.
 - **Workers:** Claim available jobs, execute registered handlers, and report execution results.
 
-PostgreSQL serves as the initial persistence and coordination layer.
+SQLite serves as the initial persistence and coordination layer, providing transactional storage without requiring an external database server.
+
+The storage layer is designed to separate job orchestration logic from the underlying database implementation.
 
 ### Technology stack
 
@@ -38,19 +40,19 @@ PostgreSQL serves as the initial persistence and coordination layer.
 |---|---|
 | Language | Go |
 | HTTP framework | Gin |
-| Database | PostgreSQL |
-| Database driver | pgx |
-| Integration testing | Testcontainers |
+| Embedded database | SQLite |
+| SQLite driver | `modernc.org/sqlite` |
 | Logging | Go `log/slog` |
-| Containerization | Docker |
+| Testing | Go testing |
 
 ## Design principles
 
-- **Durability:** Job state is persisted in PostgreSQL.
+- **Durability:** Job state is persisted in an embedded SQLite database.
 - **Reliability:** The system is designed to recover from worker failures and interrupted executions.
 - **Concurrency:** Multiple workers should be able to process jobs safely without claiming the same execution simultaneously.
 - **At-least-once execution:** Jobs may execute more than once under failure conditions. Handlers should be designed to be idempotent when necessary.
 - **Observability:** Execution state, failures, and system health should be visible and measurable.
+- **Storage abstraction:** Job orchestration logic should remain independent of the underlying storage implementation.
 - **Simplicity:** Prefer well-understood technologies and explicit architectural decisions over unnecessary complexity.
 
 ## Planned capabilities
@@ -58,7 +60,9 @@ PostgreSQL serves as the initial persistence and coordination layer.
 The project roadmap includes:
 
 - [ ] API server foundation and configuration
-- [ ] PostgreSQL connection management
+- [ ] SQLite connection management
+- [ ] Storage abstraction
+- [ ] Database migrations
 - [ ] Health and readiness endpoints
 - [ ] Graceful shutdown
 - [ ] Job submission and persistence
@@ -71,7 +75,6 @@ The project roadmap includes:
 - [ ] Job cancellation and timeouts
 - [ ] Job dependencies and workflow orchestration
 - [ ] Metrics, tracing, and operational visibility
-- [ ] Docker Compose deployment
 - [ ] CI/CD and comprehensive integration testing
 
 ## Development
@@ -79,8 +82,8 @@ The project roadmap includes:
 ### Prerequisites
 
 - Go 1.25.3 or later
-- PostgreSQL
-- Docker (for integration tests using Testcontainers)
+
+No external database server is required. SQLite database files are managed by the application.
 
 ### Build
 
@@ -100,8 +103,6 @@ make test
 make vet
 ```
 
-For integration tests, ensure Docker is running and available to Testcontainers.
-
 ## Project structure
 
 The codebase is organized around application features and shared infrastructure.
@@ -117,7 +118,8 @@ taskforge/
 │   ├── features/
 │   ├── migrations/
 │   └── shared/
-│       └── database/
+│       └── storage/
+│           └── sqlite/
 ├── LICENSE
 ├── Makefile
 ├── README.md
@@ -132,7 +134,5 @@ The structure will evolve as new capabilities are introduced.
 - [Architecture](docs/ARCHITECTURE.md)
 
 ## License
-
-TaskForge is licensed under the [MIT License](LICENSE).
 
 TaskForge is licensed under the [MIT License](LICENSE).
